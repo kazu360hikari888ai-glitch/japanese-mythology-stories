@@ -70,7 +70,7 @@ episodes = [
 # (MDファイルの対応する話数の一覧)
 def find_md_file(ep_num):
     """話数からMDファイルを探す"""
-    base = r"c:\Users\user\Desktop\Antigravity作成ファイル\日本神話\本文"
+    base = os.path.join(os.path.dirname(os.path.abspath(__file__)), "本文")
     # 個別ファイル
     patterns = [
         os.path.join(base, f"第{ep_num:02d}話_*.md"),
@@ -304,7 +304,7 @@ def generate_episode_html(ep_num, title, part_num, part_name, description):
 
 
 # === メイン処理 ===
-output_dir = r"c:\Users\user\Desktop\Antigravity作成ファイル\日本神話\website"
+output_dir = os.path.join(os.path.dirname(os.path.abspath(__file__)), "website")
 
 for ep in episodes:
     ep_num, title, part_num, part_name, desc = ep
