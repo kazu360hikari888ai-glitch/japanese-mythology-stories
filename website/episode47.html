@@ -33,7 +33,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@300;400;500;600;700;900&family=Shippori+Mincho:wght@400;500;600;700;800&display=swap">
 
-  <link rel="stylesheet" href="style.css?v=21">
+  <link rel="stylesheet" href="style.css?v=22">
   <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2280%22>⛩️</text></svg>">
 </head>
 <body>
@@ -60,6 +60,28 @@
     <h1 class="episode-hero__title">橿原の宮</h1>
     <p class="reading-time">読了目安：約6分</p>
   </div>
+
+  <div id="audioAnchor"></div>
+  <section class="audio-player" id="audioPlayer" data-ep="47" data-next="episode48.html" data-title="第47話「橿原の宮」" data-art="images/ep47.png" aria-label="音声で聴く">
+    <div class="ap__head">音声で聴く <small>語り：AI朗読</small></div>
+    <audio preload="metadata" src="audio/ep47.mp3"></audio>
+    <div class="ap__row">
+      <button class="ap__skip ap__back" type="button" aria-label="15秒戻る">↺15</button>
+      <button class="ap__play" type="button" aria-label="再生"><svg class="i-play" viewBox="0 0 24 24"><path d="M7 4.5v15l13-7.5z"/></svg><svg class="i-pause" viewBox="0 0 24 24"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg></button>
+      <button class="ap__skip ap__fwd" type="button" aria-label="30秒進む">30↻</button>
+      <div class="ap__track">
+        <div class="ap__bar" tabindex="0" role="slider" aria-label="再生位置"><div class="ap__fill"></div></div>
+        <div class="ap__time"><span class="ap__cur">0:00</span><span class="ap__dur">--:--</span></div>
+      </div>
+    </div>
+    <div class="ap__speeds">速さ
+      <button class="ap__speed" type="button" data-rate="0.9">0.9</button>
+      <button class="ap__speed" type="button" data-rate="1">1.0</button>
+      <button class="ap__speed" type="button" data-rate="1.2">1.2</button>
+      <button class="ap__speed" type="button" data-rate="1.5">1.5</button>
+    </div>
+    <p class="ap__next"><a href="episode48.html#listen">第48話へ進む →</a></p>
+  </section>
 
   <div class="episode-top-image">
     <img src="images/ep47.png" alt="第47話 画像">
@@ -323,6 +345,7 @@
   </footer>
 
   <script src="reader.js" defer></script>
+  <script src="audio.js?v=3" defer></script>
 
 </body>
 </html>

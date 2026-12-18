@@ -206,6 +206,34 @@ def generate_episode_html(ep_num, title, part_num, part_name, description):
         img_src = f"images/part{part_num}.png"
     episode_img = f'\n  <div class="episode-top-image">\n    <img src="{img_src}" alt="第{ep_num}話 画像">\n  </div>'
 
+    # 音声プレーヤー（website/audio/epN.mp3 があるときだけ）
+    audio_html = ""
+    if os.path.exists(os.path.join(output_dir, f"audio/ep{ep_num}.mp3")):
+        next_url = f"episode{ep_num + 1}.html" if ep_num < 51 else ""
+        next_link = f'<a href="{next_url}#listen">第{ep_num + 1}話へ進む →</a>' if next_url else "最後までお聴きいただき、ありがとうございました。"
+        audio_html = f'''
+  <div id="audioAnchor"></div>
+  <section class="audio-player" id="audioPlayer" data-ep="{ep_num}" data-next="{next_url}" data-title="第{ep_num}話「{title}」" data-art="{img_src}" aria-label="音声で聴く">
+    <div class="ap__head">音声で聴く <small>語り：AI朗読</small></div>
+    <audio preload="metadata" src="audio/ep{ep_num}.mp3"></audio>
+    <div class="ap__row">
+      <button class="ap__skip ap__back" type="button" aria-label="15秒戻る">↺15</button>
+      <button class="ap__play" type="button" aria-label="再生"><svg class="i-play" viewBox="0 0 24 24"><path d="M7 4.5v15l13-7.5z"/></svg><svg class="i-pause" viewBox="0 0 24 24"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg></button>
+      <button class="ap__skip ap__fwd" type="button" aria-label="30秒進む">30↻</button>
+      <div class="ap__track">
+        <div class="ap__bar" tabindex="0" role="slider" aria-label="再生位置"><div class="ap__fill"></div></div>
+        <div class="ap__time"><span class="ap__cur">0:00</span><span class="ap__dur">--:--</span></div>
+      </div>
+    </div>
+    <div class="ap__speeds">速さ
+      <button class="ap__speed" type="button" data-rate="0.9">0.9</button>
+      <button class="ap__speed" type="button" data-rate="1">1.0</button>
+      <button class="ap__speed" type="button" data-rate="1.2">1.2</button>
+      <button class="ap__speed" type="button" data-rate="1.5">1.5</button>
+    </div>
+    <p class="ap__next">{next_link}</p>
+  </section>'''
+
     # シェアボタンのURLエンコード
     import urllib.parse
     share_text = f"第{ep_num}話「{title}」─ 不完全な神々 ～日本神話物語～"
@@ -248,7 +276,7 @@ def generate_episode_html(ep_num, title, part_num, part_name, description):
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@300;400;500;600;700;900&family=Shippori+Mincho:wght@400;500;600;700;800&display=swap">
 
-  <link rel="stylesheet" href="style.css?v=21">
+  <link rel="stylesheet" href="style.css?v=22">
   <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2280%22>⛩️</text></svg>">
 </head>
 <body>
@@ -275,6 +303,7 @@ def generate_episode_html(ep_num, title, part_num, part_name, description):
     <h1 class="episode-hero__title">{title}</h1>
     <p class="reading-time">読了目安：約{read_time}分</p>
   </div>
+{audio_html}
 {episode_img}
 
   <article class="prose" id="proseContent">
@@ -296,6 +325,7 @@ def generate_episode_html(ep_num, title, part_num, part_name, description):
   </footer>
 
   <script src="reader.js" defer></script>
+  <script src="audio.js?v=3" defer></script>
 
 </body>
 </html>'''
